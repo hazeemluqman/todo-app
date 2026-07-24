@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 
-export default function TodoForm() {
+export default function TodoForm({ addTask }) {
   const [task, setTask] = useState("");
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    console.log(task);
+    addTask(task);
+
+    setTask("");
   }
 
   return (
