@@ -10,6 +10,12 @@ export default function Home() {
     setTasks([...tasks, task]);
   }
 
+  function deleteTask(index) {
+    const updatedTasks = tasks.filter((_, i) => i !== index);
+
+    setTasks(updatedTasks);
+  }
+
   return (
     <main>
       <h1>My Todo App</h1>
@@ -20,7 +26,11 @@ export default function Home() {
 
       <ul>
         {tasks.map((task, index) => (
-          <li key={index}>{task}</li>
+          <li key={index}>
+            {task}
+
+            <button onClick={() => deleteTask(index)}>Delete</button>
+          </li>
         ))}
       </ul>
     </main>
