@@ -7,12 +7,17 @@ export default function Home() {
   const [tasks, setTasks] = useState([]);
 
   function addTask(task) {
-    setTasks([...tasks, task]);
+    const newTask = {
+      id: Date.now(),
+      title: task,
+      completed: false,
+    };
+
+    setTasks([...tasks, newTask]);
   }
 
-  function deleteTask(index) {
-    const updatedTasks = tasks.filter((_, i) => i !== index);
-
+  function deleteTask(id) {
+    const updatedTasks = tasks.filter((task) => task.id !== id);
     setTasks(updatedTasks);
   }
 
@@ -25,11 +30,11 @@ export default function Home() {
       <h2>Tasks:</h2>
 
       <ul>
-        {tasks.map((task, index) => (
-          <li key={index}>
-            {task}
+        {tasks.map((task) => (
+          <li key={task.id}>
+            {task.title}
 
-            <button onClick={() => deleteTask(index)}>Delete</button>
+            <button onClick={() => deleteTask(task.id)}>Delete</button>
           </li>
         ))}
       </ul>
